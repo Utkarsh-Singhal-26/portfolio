@@ -60,12 +60,13 @@ export const OPEN_SOURCE_REPOS: string[] = [
     "DavidHDev/vue-bits",
     "DavidHDev/react-bits",
     "DavidHDev/svelte-bits",
+    "DavidHDev/solid-bits",
     "motdotla/dotenv",
-    "kubestellar/console",
-    "ansvisor/ansvisor",
-    "wigggle-ui/ui",
     "tambo-ai/tambo",
+    "kubestellar/console",
+    "wigggle-ui/ui",
     "TheOrcDev/github-creature",
+    "ansvisor/ansvisor",
 ];
 
 const BIRTH_DATE = new Date("2004-10-26");
