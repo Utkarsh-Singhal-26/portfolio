@@ -43,4 +43,4 @@ export const ANALYTICS_STORAGE: StorageItem[] = [
     },
 ];
 
-export const POLICY_UPDATED = "23 Nov 2026";
+export const POLICY_UPDATED = "9 Dec 2026";

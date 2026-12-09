@@ -31,6 +31,7 @@ Open http://localhost:3000. Every variable below is optional locally:
 | `NEXT_PUBLIC_CLARITY_ID`                             | Enables Microsoft Clarity (production only, behind the consent banner)                                                     |
 | `NEXT_PUBLIC_POSTHOG_KEY`                            | PostHog project token (`phc_...`, safe to expose). Enables client analytics and server logs; production (Vercel) only      |
 | `POSTHOG_API_KEY`, `POSTHOG_PROJECT_ID`              | Build-time only, never `NEXT_PUBLIC_`: personal API key (error tracking write access) and project ID for source map upload |
+| `API_HIT_SALT`                                       | Server-only secret for the daily-rotating visitor hash on `api_hit` events; without it hits are counted with no hash       |
 | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Visitor counter (local dev falls back to a file)                                                                           |
 | `WAKATIME_OAUTH_TOKEN`                               | All-time coding time on `/activity` (needs a WakaTime OAuth token; the figure is hidden without it)                        |
 
@@ -115,13 +116,16 @@ Everything below runs only on Vercel (`VERCEL_ENV` set) and only when its variab
 
 **What PostHog gives you** (all through `posthog-js`, set up in [`posthog.tsx`](src/components/features/posthog.tsx)):
 
-| Feature                 | How                                                                                                                                                                                            |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Web analytics           | `defaults: "2026-08-30"` sends `$pageview` on every client-side route change and `$pageleave` when a page is left                                                                              |
-| Autocapture, web vitals | On by default; toggled in PostHog project settings                                                                                                                                             |
-| Session replay          | Inputs masked; switched on in PostHog Settings → Session replay                                                                                                                                |
-| Error tracking          | `capture_exceptions: true` reports uncaught errors and unhandled rejections                                                                                                                    |
-| Server logs             | [`src/instrumentation.ts`](src/instrumentation.ts) sends unhandled server errors (message, path, method) to PostHog Logs over OpenTelemetry. Not consent-gated, so it never logs personal data |
+| Feature                 | How                                                                                                                                                                                                                               |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Web analytics           | `defaults: "2026-08-30"` sends `$pageview` on every client-side route change and `$pageleave` when a page is left                                                                                                                 |
+| Autocapture, web vitals | On by default; toggled in PostHog project settings                                                                                                                                                                                |
+| Session replay          | Inputs masked; switched on in PostHog Settings → Session replay                                                                                                                                                                   |
+| Error tracking          | `capture_exceptions: true` reports uncaught errors and unhandled rejections                                                                                                                                                       |
+| Server logs             | [`src/instrumentation.ts`](src/instrumentation.ts) sends unhandled server errors (message, path, method) to PostHog Logs over OpenTelemetry. Not consent-gated, so it never logs personal data                                    |
+| API hits                | [`src/proxy.ts`](src/proxy.ts) sends an `api_hit` event for each request to the agent surface (`/api/v1/*`, `.md` twins, `Accept: text/markdown`, `llms*.txt`, `openapi.json`, `/.well-known/*`), cached ones included. See below |
+
+**API hits.** curl, scripts and AI agents never run the browser analytics, and most agent-surface responses are static, so [`src/proxy.ts`](src/proxy.ts) (Next 16's renamed middleware, which runs before the cache) records them instead. It never changes the response and sends the event after it with `waitUntil`. Each `api_hit` carries `path`, `format` (`json`, `markdown`, `text`), `client` (`cli`, `ai`, `bot`, `script`, `browser`, `unknown`, from the user agent, see [`src/lib/agent/hits.ts`](src/lib/agent/hits.ts)), `user_agent`, `country`, `region`, `city` (from Vercel's geo headers) and `environment`. The IP address is never sent: `visitor` is an HMAC of IP + user agent keyed with `API_HIT_SALT` and the UTC date, so a caller counts once a day, cannot be reversed without the salt and cannot be linked across days. Events use no person profile and skip PostHog's GeoIP. The site's own same-origin browser fetches (human/agent view, Developers page) are skipped. In PostHog, filter `api_hit` by `client` and break down by `path`, `country` or unique `visitor`.
 
 **Custom events.** All named events are typed in [`src/lib/analytics.ts`](src/lib/analytics.ts) (`snake_case`, `object_action`), so a typo fails the build. Components call `track()` or `trackHref()`, never PostHog directly.
 
