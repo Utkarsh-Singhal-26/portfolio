@@ -348,6 +348,22 @@ export default function PrivacyPage() {
                                 message content is included.
                             </p>
                             <p className={P}>
+                                <strong className={B}>
+                                    API and Markdown requests.
+                                </strong>{" "}
+                                When a program such as curl or an AI agent
+                                requests the API, a Markdown page, llms.txt or
+                                the catalogs, the path, the user agent and the
+                                approximate location (country, region and city,
+                                from Vercel) are sent to PostHog so I can see
+                                how they are used. Your IP address is not sent:
+                                it is only mixed with a secret into a one-way
+                                code that changes every day, so a caller can be
+                                counted once per day but not identified or
+                                followed across days. The site’s own requests
+                                from your browser are not included.
+                            </p>
+                            <p className={P}>
                                 <strong className={B}>Visitor counter.</strong>{" "}
                                 A visitor counter adds 1 to a total on each page
                                 load. Nothing about you is stored with it.
@@ -390,7 +406,7 @@ export default function PrivacyPage() {
                                     ],
                                     [
                                         "PostHog",
-                                        "Analytics and replay (if accepted), server error logs",
+                                        "Analytics and replay (if accepted), server error logs, API request counts",
                                         "usage data, clicks, errors",
                                         ext(
                                             "https://posthog.com/privacy",
