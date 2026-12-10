@@ -18,7 +18,9 @@ export function CopyButton({
     const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     useEffect(
-        () => () => void (timer.current && clearTimeout(timer.current)),
+        () => () => {
+            if (timer.current) clearTimeout(timer.current);
+        },
         []
     );
 
