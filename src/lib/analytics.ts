@@ -1,10 +1,19 @@
-import posthog from "posthog-js";
+import type { PostHog } from "posthog-js";
 
 // Single source of truth for product events: snake_case `object_action` names
 // and a typed property schema, so a typo fails the build instead of splitting a
 // funnel. No personal data: hosts and paths only, never emails or full URLs
 // with query strings. Components call these helpers, never posthog directly,
 // so the vendor stays swappable.
+// posthog-js is large, so it is imported on demand by features/posthog.tsx
+// and handed over here once it has initialised. Until then every call is a
+// no-op, which is the same as before consent.
+let client: PostHog | null = null;
+export const setAnalyticsClient = (instance: PostHog | null) => {
+    client = instance;
+};
+export const getAnalyticsClient = () => client;
+
 type Via = "link" | "command_menu";
 
 type Events = {
@@ -22,7 +31,7 @@ export function track<E extends keyof Events>(event: E, props: Events[E]) {
     // Analytics must never break the page. capture() is a no-op until the
     // visitor accepts, so no consent check is needed here.
     try {
-        if (posthog.__loaded) posthog.capture(event, props);
+        if (client?.__loaded) client.capture(event, props);
     } catch {}
 }
 

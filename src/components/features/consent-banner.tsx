@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import posthog from "posthog-js";
 import {
     useCallback,
     useEffect,
@@ -15,6 +14,7 @@ import {
     ESSENTIAL_STORAGE,
     type StorageItem,
 } from "@/content/storage";
+import { getAnalyticsClient } from "@/lib/analytics";
 import { isTypingTarget } from "@/lib/utils";
 
 export const CONSENT_KEY = "consent";
@@ -28,7 +28,8 @@ export function applyConsent(granted: boolean) {
         ad_Storage: state,
         analytics_Storage: state,
     });
-    if (posthog.__loaded) {
+    const posthog = getAnalyticsClient();
+    if (posthog?.__loaded) {
         if (granted) posthog.opt_in_capturing();
         else posthog.opt_out_capturing();
     }
