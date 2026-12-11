@@ -88,7 +88,6 @@ function ProjectTile({ project, index }: { project: Project; index: number }) {
                                 : "object-cover object-top transition-transform duration-500 ease-premium group-hover:scale-[1.02]"
                         )}
                         sizes="(min-width: 1120px) 559px, (min-width: 640px) 50vw, 100vw"
-                        priority={index < 2}
                     />
                     {project.contribution ? (
                         <span className="right-0 bottom-0 z-1 absolute pointer-events-none">
