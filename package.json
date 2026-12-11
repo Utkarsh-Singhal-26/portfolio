@@ -33,6 +33,7 @@
         "prepare": "[ -e .git ] || exit 0; vp config --no-agent --hooks-dir .vite-hooks"
     },
     "dependencies": {
+        "@opentelemetry/api": "^1.10.0",
         "@opentelemetry/api-logs": "^0.223.0",
         "@opentelemetry/exporter-logs-otlp-http": "^0.302.0",
         "@opentelemetry/resources": "^3.1.2",
@@ -68,7 +69,7 @@
         "vite-plus": "1.9.0"
     },
     "engines": {
-        "node": ">=22"
+        "node": "24.x"
     },
     "packageManager": "yarn@1.22.22"
 }
