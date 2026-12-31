@@ -678,21 +678,21 @@
   resolved "https://registry.yarnpkg.com/@polka/url/-/url-1.0.0-next.29.tgz#5a40109a1ab5f84d6fd8fc928b19f367cbe7e7b1"
   integrity sha512-wwQAWhWSuHaag8c4q/KN/vCoeOJYshAIvMQwD4GpSb3OiZklFfvAgmj0VCBBImRpuF/aFgIRzllXlVX93Jevww==
 
-"@posthog/browser-common@^0.16.15":
-  version "0.16.18"
-  resolved "https://registry.yarnpkg.com/@posthog/browser-common/-/browser-common-0.16.18.tgz#7091d96f82435817a9bf20f71394fe8d18542f5b"
-  integrity sha512-YZlJSVTL4wd5WXGYy8nLbBFV4b1c6PfqcB17ZEd7bd+5lQObVk2f8LT+dzzBP85QSYf5gsIBIXSCQZO6KZpxWw==
+"@posthog/browser-common@^0.16.19":
+  version "0.16.21"
+  resolved "https://registry.yarnpkg.com/@posthog/browser-common/-/browser-common-0.16.21.tgz#022e0c74ef465d0b14c8e53f664e8f9d5b782c9f"
+  integrity sha512-bdy4eqj6kA/FskPcVGUbKD5msNSxoZHmqgvcfSXNiGSvzO3q/t10htnpFZno0czBBbZctcgi/GueULNRHFi+mg==
   dependencies:
-    "@posthog/core" "^1.74.4"
+    "@posthog/core" "^1.74.9"
     "@posthog/types" "^1.430.2"
     dompurify "^3.5.0"
     fflate "^0.4.8"
     preact "^10.29.3"
 
-"@posthog/core@^1.74.0", "@posthog/core@^1.74.1", "@posthog/core@^1.74.4":
-  version "1.74.4"
-  resolved "https://registry.yarnpkg.com/@posthog/core/-/core-1.74.4.tgz#cfeeb8ee5d3c96777e1e34efed3e04287c701758"
-  integrity sha512-RNwXYXJgw1+64cVI6OHKQXiG1qNTaLVjLRn4/6Ip9lcWdbfcuAJ5xAqrIh6ldYyYBDWNQlecPM7NNHtEtoyCdQ==
+"@posthog/core@^1.74.1", "@posthog/core@^1.74.5", "@posthog/core@^1.74.9":
+  version "1.75.0"
+  resolved "https://registry.yarnpkg.com/@posthog/core/-/core-1.75.0.tgz#99cc3d69009f1434489662db8bf2ae81422f76ae"
+  integrity sha512-bzw4kgaUHmWqNvnJ01YD/mhxh+O75+D0uau+qV/0VoDFDD/RzUNDra2sHOqePqwuf/d/i5n1JEoaYZ6VtIBN3w==
   dependencies:
     "@posthog/types" "^1.430.2"
 
@@ -736,13 +736,13 @@
   resolved "https://registry.yarnpkg.com/@posthog/hog-windows-x64/-/hog-windows-x64-1.2.1.tgz#8154cf289a3de92a259d9a598c71c0096c84b03c"
   integrity sha512-3Q6sauoDCStoAaziVMOTqyh5KYYmDJs+3+faXhQ15w7+IB3UC2Us4TA48Rx5HMjnIKVSFX3epv6/3XyAJSzOiQ==
 
-"@posthog/nextjs-config@^2.0.0":
-  version "2.0.0"
-  resolved "https://registry.yarnpkg.com/@posthog/nextjs-config/-/nextjs-config-2.0.0.tgz#9aa76caae7a53f7af42ce9ca03cacb6539353ceb"
-  integrity sha512-tkFhXH7Ct9TLCVoxT0NByJUMUlI1Wujzjwkmc/SdYuXhLf9XjbUqakq9kqUOAqTdo73sYaDqPc5tQ7Wq2VdIXA==
+"@posthog/nextjs-config@^2.0.1":
+  version "2.0.1"
+  resolved "https://registry.yarnpkg.com/@posthog/nextjs-config/-/nextjs-config-2.0.1.tgz#92f2fe4369ed75083dc5735dc727be4278b0c960"
+  integrity sha512-lcU4ULkwbLcoa5YSMcvcTRhRgnQ987IIpVFmQAArv8iQp5SBJg9PfvpAHrOjoRskkqQnWY1VaSiT8Ziro+3zag==
   dependencies:
     "@posthog/plugin-utils" "^3.0.0"
-    "@posthog/webpack-plugin" "^2.0.0"
+    "@posthog/webpack-plugin" "^2.0.1"
     semver "^7.8.5"
 
 "@posthog/plugin-utils@^3.0.0":
@@ -758,7 +758,7 @@
   resolved "https://registry.yarnpkg.com/@posthog/types/-/types-1.430.2.tgz#e636d1e3bbbfffb69542cb247a0c2f33243a356f"
   integrity sha512-lArG9BNKELOS0nf2POs5muxeouUjc8ZkLx/Dy5dVk0dLoL5v8UygaySyGfMdTlw9GsbLRspNVw+0Ctz86rYwCA==
 
-"@posthog/webpack-plugin@^2.0.0":
+"@posthog/webpack-plugin@^2.0.1":
   version "2.0.1"
   resolved "https://registry.yarnpkg.com/@posthog/webpack-plugin/-/webpack-plugin-2.0.1.tgz#0b5649efbaece6155d5b2b5ee7b97fdbea9edeab"
   integrity sha512-iJgWIcAlc8qIqITvCJz4kJ7BPM5PhMbBo5+IP0byHEuPeh3bJ6/iZuSnde3rVuk0V6jVTf84n+kR24z9fcMx7Q==
@@ -1851,13 +1851,13 @@ postcss@^8.5.25, postcss@^8.5.35:
     picocolors "^1.1.1"
     source-map-js "^1.3.0"
 
-posthog-js@^1.467.2:
-  version "1.467.2"
-  resolved "https://registry.yarnpkg.com/posthog-js/-/posthog-js-1.467.2.tgz#143ce00379753194a92b8a61bd3768df513377b6"
-  integrity sha512-Tj+dR9aSLTrCDpSsyIUCRz7u1F3N2BudjrfmVepWhaooyjbwLfjoVNFUkOdEUNWyPNP98X99/fKpC3hOFn5W5g==
+posthog-js@^1.467.13:
+  version "1.467.13"
+  resolved "https://registry.yarnpkg.com/posthog-js/-/posthog-js-1.467.13.tgz#243bb812d5a65363162c5fee60afa49f6c035827"
+  integrity sha512-zP9xIYxx6r3MKpFl3Qt7aGO9CAyTgQGDx12BoipLmY1QFGuzqPkTSBjODHyOA/SJSgYcumjkU2k+NcUlRtB7hg==
   dependencies:
-    "@posthog/browser-common" "^0.16.15"
-    "@posthog/core" "^1.74.0"
+    "@posthog/browser-common" "^0.16.19"
+    "@posthog/core" "^1.74.5"
     "@posthog/types" "^1.430.2"
     core-js "^3.49.0"
     dompurify "^3.5.0"
